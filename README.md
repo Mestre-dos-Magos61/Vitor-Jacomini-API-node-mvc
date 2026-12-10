@@ -1,49 +1,21 @@
-# API REST com Node.js, Express e MySQL
+# API Node.js com MySQL (Arquitetura MVC)
 
 **Aluno:** Vitor Jacomini  
 **Turma:** 3° DSN  
 **Disciplina:** Programação Web III (PW3)
 
 ## Sobre o Projeto
-API RESTful monolítica desenvolvida em Node.js com Express e banco de dados relacional MySQL (`mysql2`), implementando as operações completas de CRUD (`POST`, `GET`, `PUT`, `DELETE`) para gerenciamento de usuários com proteção contra SQL Injection via queries parametrizadas.
+Refatoração da API REST de usuários para o padrão arquitetural **MVC**, separando acesso ao banco (`models`), regras de negócio (`controllers`), definição de endpoints (`routes`) e configuração de conexão (`config`).
 
-## Tecnologias Utilizadas
-* Node.js
-* Express
-* MySQL (`mysql2`)
-* Dotenv
-* CORS
+## Estrutura de Pastas
+- `src/config/db.js` — Pool de conexão com MySQL
+- `src/models/usuarioModel.js` — Queries SQL parametrizadas
+- `src/controllers/usuarioController.js` — Tratamento de requisições e status HTTP
+- `src/routes/usuarioRoutes.js` — Rotas da API (`/usuarios`)
+- `src/server.js` — Inicialização do servidor Express
 
-## Como Executar o Projeto
-
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/Mestre-dos-Magos61/Vitor-Jacomini-API-node-com-sql.git
-   cd Vitor-Jacomini-API-node-com-sql
-   ```
-
-2. **Instale as dependências:**
-   ```bash
-   npm install
-   ```
-
-3. **Configure o banco de dados:**
-   Execute o script `schema.sql` no seu servidor MySQL para criar o banco `api_usuarios`, a tabela `usuarios` e os registros iniciais.
-
-4. **Configure as variáveis de ambiente:**
-   Copie o arquivo `.env.example` para `.env` e preencha com as credenciais do seu MySQL:
-   ```bash
-   cp .env.example .env
-   ```
-
-5. **Inicie o servidor:**
-   ```bash
-   npm start
-   ```
-   A API ficará disponível em `http://localhost:3000`.
-
-## Endpoints Disponíveis
-* `POST /usuarios` — Cadastra um novo usuário (`{ "nome": "...", "email": "..." }`)
-* `GET /usuarios` — Lista todos os usuários cadastrados
-* `PUT /usuarios/:id` — Atualiza os dados de um usuário existente
-* `DELETE /usuarios/:id` — Remove um usuário pelo ID
+## Como Executar
+1. Instale os pacotes com `npm install`
+2. Rode `schema.sql` no MySQL/MariaDB
+3. Configure o `.env` a partir de `.env.example`
+4. Inicie com `npm start`
